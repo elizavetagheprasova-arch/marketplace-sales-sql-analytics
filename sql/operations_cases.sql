@@ -6,14 +6,15 @@ WITH balances AS (
 ), negative AS (
  SELECT *, ROW_NUMBER() OVER (PARTITION BY sku, warehouse ORDER BY event_time,id) AS rn FROM balances WHERE balance < 0
 )
-SELECT sku, warehouse, id, document_id, event_time, balance FROM negative WHERE rn=1;
+SELECT sku, warehouse, id, document_id, event_time, balance FROM negative WHERE rn=1 ORDER BY sku, warehouse;
 
 -- 2. Aggregate independent one-to-many sources before joining.
 WITH r AS (SELECT order_id,SUM(amount) AS received FROM receipts GROUP BY order_id),
  p AS (SELECT order_id,SUM(amount) AS paid FROM payments GROUP BY order_id)
 SELECT o.id,o.amount,COALESCE(r.received,0) AS received,COALESCE(p.paid,0) AS paid,
- o.amount-COALESCE(r.received,0) AS open_receipt,o.amount-COALESCE(p.paid,0) AS open_payment
-FROM orders o LEFT JOIN r ON r.order_id=o.id LEFT JOIN p ON p.order_id=o.id;
+ o.amount-COALESCE(r.received,0) AS open_receipt,o.amount-COALESCE(p.paid,0) AS open_payment,
+ COALESCE(r.received,0)-COALESCE(p.paid,0) AS unpaid_received
+FROM orders o LEFT JOIN r ON r.order_id=o.id LEFT JOIN p ON p.order_id=o.id ORDER BY o.id;
 
 -- 3. Preserve plan-only and actual-only keys; keys must be non-null.
 WITH p AS (SELECT period,department,SUM(amount) AS planned FROM plans GROUP BY period,department),
