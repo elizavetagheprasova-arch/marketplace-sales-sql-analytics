@@ -1,5 +1,7 @@
 # Елизавета Чепрасова — единое аналитическое портфолио
 
+[English SQL documentation](README.en.md) · [Участие в проекте](CONTRIBUTING.md) · [Область действия лицензии](LICENSE-SCOPE.md)
+
 **Позиционирование:** Business Analyst · Operations Analyst · Data Analysis  
 **Публичная страница портфолио:** `portfolio.html`  
 **Резюме RU/EN:** `resume.html`
