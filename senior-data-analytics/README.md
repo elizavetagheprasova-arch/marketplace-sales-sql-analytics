@@ -28,3 +28,10 @@ First observed order is not necessarily acquisition. Observed contribution/CAC i
 - [GMROI & Profit Optimization](gmroi/index.html) — period comparison, profit/inventory factor bridge, CSV export and print.
 - [Complete dashboard portfolio](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/projects/#dashboards).
 - [Russian resume](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/resume/) · [English resume](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/resume-en/).
+
+## Advanced analytics: RFM, Snowflake Schema, SciPy and GMROI
+
+- [Implementation](python/extend_analytics.py) · [Automated verification](python/test_extension.py).
+- Run `python python/test_extension.py` from this directory; then `python python/extend_analytics.py --data data --out bi/advanced` after generating the portfolio data.
+- Outputs: customer RFM scores, normalized dimensional SQLite database, reconciled sales totals, GMROI comparison over two complete 12-month periods and Welch's test with MDE.
+- The 15% GMROI test verifies the formula on a controlled fixture, not a historical company result.
