@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      AIRFLOW_HOME: ${{ runner.temp }}/portfolio-airflow
+      AIRFLOW_HOME: /tmp/portfolio-airflow
       AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
       AIRFLOW__CORE__DAGS_FOLDER: ${{ github.workspace }}/senior-data-analytics/airflow/dags
       PORTFOLIO_ROOT: ${{ github.workspace }}/senior-data-analytics
