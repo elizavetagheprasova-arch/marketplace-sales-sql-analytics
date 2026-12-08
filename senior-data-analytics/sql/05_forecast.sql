@@ -1,0 +1,1 @@
+SELECT month, SUM(qty) AS units_sold, SUM(revenue) AS revenue, AVG(SUM(qty)) OVER (ORDER BY month ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING) AS trailing_three_month_mean FROM orders GROUP BY month ORDER BY month;
