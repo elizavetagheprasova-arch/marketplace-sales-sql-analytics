@@ -1,0 +1,2 @@
+WITH years AS (SELECT CASE WHEN month BETWEEN '2024-10' AND '2025-09' THEN 'prior' WHEN month BETWEEN '2025-10' AND '2026-09' THEN 'current' END AS period, * FROM orders)
+SELECT period, COUNT(DISTINCT client_id) AS active_clients, COUNT(*)*1.0/COUNT(DISTINCT client_id) AS frequency, AVG(revenue) AS aov, SUM(revenue) AS revenue, SUM(contribution) AS contribution FROM years WHERE period IS NOT NULL GROUP BY period;
