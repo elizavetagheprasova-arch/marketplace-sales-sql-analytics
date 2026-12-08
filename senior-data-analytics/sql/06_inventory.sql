@@ -1,0 +1,2 @@
+WITH sales AS (SELECT sku_id,SUM(revenue-cogs) AS gross_profit,SUM(cogs) AS cogs FROM orders WHERE month BETWEEN '2025-10' AND '2026-09' GROUP BY sku_id), stock AS (SELECT sku_id,AVG(avg_stock_value) AS avg_stock FROM inventory WHERE month BETWEEN '2025-10' AND '2026-09' GROUP BY sku_id)
+SELECT p.sku_id,p.category,COALESCE(gross_profit,0) AS gross_profit,avg_stock,COALESCE(gross_profit,0)/avg_stock AS gmroi,COALESCE(cogs,0)/avg_stock AS turnover FROM products p JOIN stock USING(sku_id) LEFT JOIN sales USING(sku_id) ORDER BY gmroi DESC;
