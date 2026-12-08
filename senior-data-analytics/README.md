@@ -17,3 +17,9 @@ SQL queries use SQLite. The generator creates 6,500 clients, 5,000 products, 150
 
 ## Boundaries
 First observed order is not necessarily acquisition. Observed contribution/CAC is not predictive LTV. Stockouts are independently simulated; no causal claim about churn. The forecast predicts observed sales, not unconstrained demand. The experiment is synthetic; projected losses are scenario estimates. Power BI measures are specifications, not a native PBIX or a deployed corporate dashboard.
+
+## Data Engineering & Data Governance
+- [Airflow DAG](airflow/dags/portfolio_etl.py) — manual synthetic ETL orchestration with retries and quality gates. Airflow runtime verification pending.
+- [Airflow setup](airflow/README.md).
+- [Business metrics dictionary](governance/metrics_dictionary.csv) — 17 governed metrics.
+- [Governance methodology and lineage](governance/README.md).
