@@ -1,4 +1,4 @@
-# Elizaveta Cheprasova | Data Analytics Portfolio
+# Senior Data Analytics | Elizaveta Cheprasova
 
 **Target role:** Senior Data Analyst | Business & Product Analytics | SQL, Python, Power BI | Unit Economics & Predictive Analytics.
 
@@ -23,3 +23,8 @@ First observed order is not necessarily acquisition. Observed contribution/CAC i
 - [Airflow setup](airflow/README.md).
 - [Business metrics dictionary](governance/metrics_dictionary.csv) — 17 governed metrics.
 - [Governance methodology and lineage](governance/README.md).
+
+## Professional project experience — interactive dashboards
+- [GMROI & Profit Optimization](gmroi/index.html) — period comparison, profit/inventory factor bridge, CSV export and print.
+- [Complete dashboard portfolio](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/projects/#dashboards).
+- [Russian resume](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/resume/) · [English resume](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/resume-en/).
