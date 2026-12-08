@@ -1,0 +1,19 @@
+# Elizaveta Cheprasova | Data Analytics Portfolio
+
+**Target role:** Senior Data Analyst | Business & Product Analytics | SQL, Python, Power BI | Unit Economics & Predictive Analytics.
+
+[RU / EN portfolio and resume](index.html)
+
+Seven reproducible cases informed by wholesale branch management experience (2022–2026). All datasets and calculated results are synthetic, not employer records. Historical results are self-reported and separate. Senior is a target role, not a historical job title.
+
+## Run
+From this directory:
+```bash
+python -m pip install -r requirements.txt
+python python/build_data.py
+python python/analyze.py
+```
+SQL queries use SQLite. The generator creates 6,500 clients, 5,000 products, 150,000 single-SKU orders, 240,000 monthly stock records and a separate randomized 4,000-client pricing experiment. Files are generated locally instead of committing large datasets.
+
+## Boundaries
+First observed order is not necessarily acquisition. Observed contribution/CAC is not predictive LTV. Stockouts are independently simulated; no causal claim about churn. The forecast predicts observed sales, not unconstrained demand. The experiment is synthetic; projected losses are scenario estimates. Power BI measures are specifications, not a native PBIX or a deployed corporate dashboard.
