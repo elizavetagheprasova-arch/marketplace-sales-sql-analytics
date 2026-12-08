@@ -1,0 +1,60 @@
+name: Portfolio Airflow integration
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'senior-data-analytics/**'
+      - '.github/workflows/portfolio-airflow.yml'
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      AIRFLOW_HOME: ${{ runner.temp }}/portfolio-airflow
+      AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+      AIRFLOW__CORE__DAGS_FOLDER: ${{ github.workspace }}/senior-data-analytics/airflow/dags
+      PORTFOLIO_ROOT: ${{ github.workspace }}/senior-data-analytics
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated Airflow and analytics dependencies
+        run: |
+          python -m pip install 'apache-airflow==2.10.5' --constraint 'https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.12.txt'
+          python -m pip install 'apache-airflow==2.10.5' -r senior-data-analytics/requirements.txt
+          python -m pip check
+      - name: Initialize metadata database
+        run: airflow db migrate
+      - name: Verify DAG import and dependency graph
+        run: |
+          python - <<'PY'
+          import os
+          from airflow.models import DagBag
+          bag = DagBag(dag_folder=os.environ['AIRFLOW__CORE__DAGS_FOLDER'], include_examples=False)
+          assert not bag.import_errors, bag.import_errors
+          dag = bag.get_dag('portfolio_synthetic_etl')
+          assert dag is not None
+          assert set(dag.task_ids) == {'extract_transform_load','analytics_and_quality','verify_outputs'}
+          assert dag.get_task('extract_transform_load').downstream_task_ids == {'analytics_and_quality'}
+          assert dag.get_task('analytics_and_quality').downstream_task_ids == {'verify_outputs'}
+          PY
+      - name: Execute actual Airflow DAG
+        run: airflow dags test portfolio_synthetic_etl 2026-01-01
+      - name: Assert successful run and complete output
+        run: |
+          python - <<'PY'
+          import os, json
+          from pathlib import Path
+          from airflow.models import DagRun
+          from airflow.utils.session import create_session
+          with create_session() as session:
+              runs = session.query(DagRun).filter(DagRun.dag_id == 'portfolio_synthetic_etl').all()
+              assert runs and any(r.state == 'success' for r in runs), [(r.run_id, r.state) for r in runs]
+          r = json.loads((Path(os.environ['PORTFOLIO_ROOT'])/'bi/results.json').read_text())
+          assert set(r) == {f'{i:02}' for i in range(1,8)}
+          assert r['07']['checks'].startswith('PASS')
+          print(json.dumps(r, indent=2))
+          PY
