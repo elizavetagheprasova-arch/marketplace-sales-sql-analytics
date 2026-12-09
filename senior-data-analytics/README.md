@@ -19,6 +19,8 @@ These are reported work outcomes, not an independently audited financial stateme
 
 ![Business impact charts: reporting time, pricing experiment, forecasting WAPE and GMROI](bi/impact-preview.svg)
 
+![Product funnel conversion and revenue drivers](bi/growth-drivers.svg)
+
 ## Professional project experience — decisions and measurable analytical outputs
 
 The following are reproducible project calculations, distinct from historical employer outcomes.
