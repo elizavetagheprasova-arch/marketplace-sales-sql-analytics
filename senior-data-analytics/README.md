@@ -1,5 +1,9 @@
 # Senior Data Analytics | Elizaveta Cheprasova
 
+## Executive Summary — decisions first
+
+The pricing experiment shows that conversion growth can destroy contribution margin: a larger discount lifted conversion from 33.95% to 41.60% but reduced contribution by RUB 22.48 per assigned client. Prioritize contribution margin and inventory capital productivity rather than conversion or revenue alone. In the forecast project, Ridge Regression delivered 2.44% WAPE versus 13.87% for seasonal naive in a 12-month rolling one-step evaluation. Use this evidence to pilot forecast-driven replenishment, monitor stock availability and measure realized margin before scaling; model results are scenario calculations, separate from historical employer outcomes.
+
 **Business impact through data: profitability, customer retention, inventory productivity and reporting efficiency.**
 
 [Live dashboards](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/projects/#dashboards) · [GMROI calculator](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/projects/gmroi/) · [CV RU](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/resume/) · [CV EN](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/resume-en/) · [Telegram](https://t.me/ElizavetaCheprasova)
@@ -68,3 +72,22 @@ First observed order is not necessarily acquisition. Observed contribution/CAC i
 - Run `python python/test_extension.py` from this directory; then `python python/extend_analytics.py --data data --out bi/advanced` after generating the portfolio data.
 - Outputs: customer RFM scores, normalized dimensional SQLite database, reconciled sales totals, GMROI comparison over two complete 12-month periods and Welch's test with MDE.
 - The 15% GMROI test verifies the formula on a controlled fixture, not a historical company result.
+
+## ML Demand Forecasting — statistical modelling
+
+**Decision:** choose a forecasting method for replenishment that improves on simple baselines without future-data leakage.
+
+![Rolling forecast chart](bi/ml_forecast/forecast.svg)
+
+| Model | Holdout WAPE | MAE (units) |
+|---|---:|---:|
+| Seasonal naive | 13.87% | 2,452.75 |
+| Moving average (3) | 11.77% | 2,082.33 |
+| Ridge Regression | **2.44%** | **431.84** |
+
+Relative error reduction vs seasonal naive: 82.4%. Validation selected ridge and alpha before the final test period; each prediction uses past observations only. This is a rolling one-month-ahead forecast of observed sales, not a 12-month fixed-origin forecast or unconstrained demand.
+
+[Interactive project dashboard](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/projects/ml-forecast/) · [Python implementation](python/ml_forecast.py) · [Metrics](bi/ml_forecast/metrics.json) · [Predictions CSV](bi/ml_forecast/predictions.csv)
+
+Reproduce from the senior-data-analytics directory: `python python/ml_forecast.py --self-test --orders data/orders.csv --out bi/ml_forecast` after running the data generator.
+
