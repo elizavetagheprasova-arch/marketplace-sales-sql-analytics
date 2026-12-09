@@ -17,6 +17,8 @@
 
 ![Обзор результатов аналитики](senior-data-analytics/bi/impact-preview.svg)
 
+![Product funnel conversion and revenue drivers](senior-data-analytics/bi/growth-drivers.svg)
+
 ## Проектная практика — управленческие решения
 
 - **Прибыль:** оценка скидок через маржинальный доход, а не только рост конверсии.
