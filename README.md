@@ -1,5 +1,9 @@
 # Senior Data Analytics | Елизавета Чепрасова
 
+## Executive Summary — вывод для руководства
+
+Рост конверсии сам по себе не гарантирует рост прибыли: в ценовом эксперименте конверсия выросла с 33,95% до 41,60%, а маржинальный доход снизился на 22,48 ₽ на участника. Рекомендация — оценивать решения по прибыли и эффективности товарных запасов, а не только по выручке. В проекте прогнозирования Ridge Regression показала WAPE 2,44% против 13,87% у сезонного базового прогноза при последовательной проверке на 12 месяцах. Следующий шаг — пилот прогнозного пополнения с контролем доступности товара и фактической маржи; результаты моделей относятся к расчётным сценариям, отдельно от исторических показателей работодателя.
+
 **Аналитика, которая помогает принимать решения о прибыли, запасах и эффективности бизнеса.**
 
 [Сайт-резюме](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/) · [Все дашборды](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/projects/#dashboards) · [Senior Data Analytics — бизнес-отчёт](senior-data-analytics/README.md) · [Telegram](https://t.me/ElizavetaCheprasova)
@@ -64,3 +68,12 @@ python -m unittest discover -s tests -p test_operations_cases.py
   Сальдо по поступлениям = поступило − оплачено. Отрицательное сальдо отражает аванс или переплату.
   Для расчёта просрочки потребуются сроки оплаты.
 - План-факт: процент = (факт − план) / план × 100. При нулевом или отсутствующем плане процент неопределён.
+
+## ML Demand Forecasting — статистическое моделирование
+
+![График прогнозов](senior-data-analytics/bi/ml_forecast/forecast.svg)
+
+Ridge Regression: WAPE 2,44% против 13,87% у Seasonal Naive и 11,77% у Moving Average. Снижение ошибки относительно сезонного базового прогноза — 82,4% в проектной оценке. Модель сравнивается на 12 последовательных одномесячных прогнозах, без доступа к будущим наблюдениям при обучении.
+
+[Интерактивный дашборд](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/projects/ml-forecast/) · [Python](senior-data-analytics/python/ml_forecast.py) · [Метрики](senior-data-analytics/bi/ml_forecast/metrics.json) · [CSV прогнозов](senior-data-analytics/bi/ml_forecast/predictions.csv).
+
