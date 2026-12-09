@@ -1,5 +1,36 @@
 # Senior Data Analytics | Elizaveta Cheprasova
 
+## Business Value
+
+- **Working capital:** use forecast-driven replenishment and GMROI to identify slow-moving stock and prioritize purchasing.
+- **Profit protection:** evaluate price changes by contribution, not conversion alone. In the pricing scenario, a rollout to 10,000 participants at the observed difference implies approximately RUB 224,800 less contribution, assuming the same effect.
+- **Operating efficiency:** reporting time fell from 8 hours to 15 minutes in reported branch experience; the separate SQL benchmark reduced median query latency by 95.08%.
+- **Potential financial impact:** inventory savings = reduction in average inventory × annual carrying-cost rate; procurement savings = unit-cost reduction × purchased quantity. Actual ROI requires measured savings and implementation costs.
+
+## Key Insights
+
+| Finding | Management decision |
+|---|---|
+| Conversion 33.95% → 41.60%, contribution −RUB 22.48 per assigned client | Do not scale the discount on conversion alone. |
+| Ridge WAPE 2.44% versus seasonal naive 13.87% | Pilot forecast-driven replenishment and monitor stockouts and realized margin. |
+| Revenue decomposition: frequency +RUB 34.28M in the project calculation | Test repeat-purchase initiatives before allocating acquisition spend. |
+| 20.33× faster selective SQL query; financial totals unchanged | Use measured query plans and reconciliation before scaling reporting. |
+
+## Data Architecture
+
+```mermaid
+flowchart LR
+  A[Source tables / CSV] --> B[Python ingestion]
+  B --> C[SQLite staging]
+  C --> D[Quality gate]
+  D --> E[SQL facts and dimensions]
+  E --> F[KPI marts and forecasts]
+  F --> G[HTML dashboards / CSV / BI specifications]
+  D --> H[Investigate exceptions]
+```
+
+The reproducible implementation uses [data generation](python/build_data.py), [quality checks](python/sql_quality_benchmark.py), [SQL transformations](sql/), [dimensional modelling](python/extend_analytics.py), [forecasting](python/ml_forecast.py) and [Airflow orchestration](airflow/). The 1C/CRM/Excel reconciliation is professional work context; this pipeline is the separate portfolio implementation. The quality gate runs independently; the existing Airflow DAG has its own output verification. Power BI measures are specifications rather than a deployed native report.
+
 ## Executive Summary — decisions first
 
 The pricing experiment shows that conversion growth can destroy contribution margin: a larger discount lifted conversion from 33.95% to 41.60% but reduced contribution by RUB 22.48 per assigned client. Prioritize contribution margin and inventory capital productivity rather than conversion or revenue alone. In the forecast project, Ridge Regression delivered 2.44% WAPE versus 13.87% for seasonal naive in a 12-month rolling one-step evaluation. Use this evidence to pilot forecast-driven replenishment, monitor stock availability and measure realized margin before scaling; model results are scenario calculations, separate from historical employer outcomes.
