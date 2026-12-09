@@ -1,0 +1,39 @@
+name: Portfolio live Cloudflare smoke
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/portfolio-live-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  public-http:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify live public Cloudflare pages and release markers
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://shy-smoke-a5ad.elizavetagheprasova.workers.dev
+          check() {
+            local route="$1"; shift
+            local file
+            file=$(mktemp)
+            status=$(curl --fail --silent --show-error --location --connect-timeout 8 --max-time 20 -H 'Cache-Control: no-cache' -o "$file" -w '%{http_code}' "$base$route")
+            test "$status" = 200
+            for marker in "$@"; do grep -Fq "$marker" "$file" || { echo "FAIL $route: missing $marker"; exit 1; }; done
+            echo "PASS HTTP $status $route: all release markers present"
+            rm -f "$file"
+          }
+          check / 'id="impact-statements"' '/projects/ml-forecast/'
+          check /en/ 'id="impact-statements"' '/projects/ml-forecast/'
+          check /projects/ml-forecast/ 'Ridge Regression' 'id="model"' 'id="period"' 'id="wape"'
+          check /projects/gmroi/ 'GMROI'
+          check /projects/ '/projects/ml-forecast/' '/projects/gmroi/'
+          check /projects-en/ '/projects/ml-forecast/' '/projects/gmroi/'
+          check /projects/senior-data-analytics/ 'id="impact-charts"' '/projects/ml-forecast/'
+          check /projects-en/senior-data-analytics/ 'id="impact-charts"' '/projects/ml-forecast/'
+          check /resume/ 'Senior Data Analyst'
+          check /resume-en/ 'Senior Data Analyst'
+          echo 'LIVE PUBLIC RELEASE: PASS'
