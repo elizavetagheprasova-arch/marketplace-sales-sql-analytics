@@ -1,0 +1,29 @@
+name: SQL performance and data integrity
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'senior-data-analytics/python/sql_quality_benchmark.py'
+      - 'senior-data-analytics/python/build_data.py'
+      - '.github/workflows/sql-quality-benchmark.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: senior-data-analytics
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy pandas
+      - run: python python/build_data.py
+      - run: python python/sql_quality_benchmark.py --db data/analytics.sqlite
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sql-quality-benchmark
+          path: senior-data-analytics/bi/sql_quality_benchmark.json
