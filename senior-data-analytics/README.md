@@ -1,5 +1,29 @@
 # Senior Data Analytics | Elizaveta Cheprasova
 
+**Business analytics portfolio · Profitability, demand forecasting, retention, inventory and data engineering**
+
+[Live portfolio](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/projects/) · [Interactive forecasts](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/projects/ml-forecast/) · [CV](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/resume-en/)
+
+## Problem
+Growth in turnover or conversion does not necessarily translate into profit. The business needs to identify margin leakage, improve inventory capital productivity and produce reliable KPIs quickly.
+
+## Data
+Reproducible project dataset: 150,000 order rows, 6,500 customer IDs, 5,000 SKUs, 240,000 monthly inventory records and 4,000 experiment participants. Data generated deterministically for the project; no historical employer records are published. [Generator](python/build_data.py).
+
+## Approach
+SQL aggregation, cohorts and RFM, contribution-based unit economics, statistical experiments, rolling forecast validation, dimensional modelling, Airflow and pre-analysis integrity checks. [SQL](sql/) · [Python](python/) · [Airflow](airflow/).
+
+## Results
+
+| Project result | Decision |
+|---|---|
+| Forecast WAPE 2.44% vs 13.87% | Pilot forecast-led replenishment |
+| Conversion +7.65 pp; contribution −RUB 22.48/client | Evaluate discounts by contribution |
+| SQL query 20.33× faster; financial totals unchanged | Optimize selective reporting with measured query plans |
+| Data integrity 11/11; injected errors 5/5 detected | Block unreliable data before reporting |
+
+![Key project insights](bi/impact-preview.svg)
+
 ## Business Value
 
 - **Working capital:** use forecast-driven replenishment and GMROI to identify slow-moving stock and prioritize purchasing.
@@ -51,8 +75,6 @@ I combine four years of wholesale management and commercial analytics with repro
 | Management indicators | ~40 → 10 key KPIs | Common calculation rules |
 
 These are reported work outcomes, not an independently audited financial statement. Aggregate cash savings and financial ROI require actual volume and investment-cost records.
-
-![Business impact charts: reporting time, pricing experiment, forecasting WAPE and GMROI](bi/impact-preview.svg)
 
 ![Product funnel conversion and revenue drivers](bi/growth-drivers.svg)
 
