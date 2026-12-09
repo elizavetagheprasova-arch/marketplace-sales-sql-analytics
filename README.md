@@ -23,6 +23,12 @@
 
 ![Product funnel conversion and revenue drivers](senior-data-analytics/bi/growth-drivers.svg)
 
+## SQL Performance & Data Integrity
+
+На 150 000 строках заказов проверила план выполнения селективного месячного запроса: покрывающий индекс сократил медиану девяти замеров с 6,35 до 0,31 мс (**20,33×; −95,08% задержки**). Количество заказов, выручка и маржинальный доход совпали до и после оптимизации. Все 11 блокирующих проверок качества прошли; обнаружены все пять намеренно внесённых категорий ошибок. IQR-выбросы направляются на проверку, а не удаляются автоматически. Это измерение проектного бенчмарка SQLite, не SLA работодателя.
+
+[Методика и результаты](senior-data-analytics/README.md#sql-performance--data-integrity) · [Код](senior-data-analytics/python/sql_quality_benchmark.py) · [CI PASS](https://github.com/elizavetagheprasova-arch/marketplace-sales-sql-analytics/actions/runs/48226971997)
+
 ## Проектная практика — управленческие решения
 
 - **Прибыль:** оценка скидок через маржинальный доход, а не только рост конверсии.
