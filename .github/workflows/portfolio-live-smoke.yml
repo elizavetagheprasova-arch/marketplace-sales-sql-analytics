@@ -26,12 +26,12 @@ jobs:
             echo "PASS HTTP $status $route: all release markers present"
             rm -f "$file"
           }
-          check / 'id="impact-statements"' '/projects/ml-forecast/'
-          check /en/ 'id="impact-statements"' '/projects/ml-forecast/'
+          check / 'id="github-projects"' '20,33×' 'id="impact-statements"' '/projects/ml-forecast/'
+          check /en/ 'id="github-projects"' '20.33×' 'id="impact-statements"' '/projects/ml-forecast/'
           check /projects/ml-forecast/ 'Ridge Regression' 'id="model"' 'id="period"' 'id="wape"'
           check /projects/gmroi/ 'GMROI'
-          check /projects/ '/projects/ml-forecast/' '/projects/gmroi/'
-          check /projects-en/ '/projects/ml-forecast/' '/projects/gmroi/'
+          check /projects/ 'id="github-projects"' 'sql_quality_benchmark.py' '/projects/ml-forecast/' '/projects/gmroi/'
+          check /projects-en/ 'id="github-projects"' 'sql_quality_benchmark.py' '/projects/ml-forecast/' '/projects/gmroi/'
           check /projects/senior-data-analytics/ 'id="impact-charts"' '/projects/ml-forecast/'
           check /projects-en/senior-data-analytics/ 'id="impact-charts"' '/projects/ml-forecast/'
           check /resume/ 'Senior Data Analyst'
