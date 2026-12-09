@@ -43,6 +43,26 @@ The following are reproducible project calculations, distinct from historical em
 
 [Complete RU/EN portfolio](index.html)
 
+## SQL Performance & Data Integrity
+
+**Business problem:** fast monthly reporting without compromising financial accuracy. Designed an isolated SQLite benchmark with a half-open date range and a covering index; no unnecessary dimension joins. Compared EXPLAIN QUERY PLAN and equivalent financial results.
+
+| Measured outcome | Before | After |
+|---|---:|---:|
+| Median latency, 9 warm runs | 6.348918 ms | 0.312321 ms |
+| Access path | SCAN | SEARCH USING COVERING INDEX |
+| Order count | 3,838 | 3,838 |
+| Revenue, RUB | 21,760,754.58 | 21,760,754.58 |
+| Contribution, RUB | 8,322,641.58 | 8,322,641.58 |
+
+**20.33× faster; 95.08% lower latency** in the recorded benchmark on 150,000 generated order rows (SQLite 3.46.1). Result equivalence: PASS. A selective month query benefits from the index; broader ranges may prefer a scan. Write and storage overhead were not measured. This is a project benchmark, not an employer production SLA.
+
+**Data integrity:** 11 blocking checks passed with zero failures (duplicate IDs, required NULLs, orphan keys, invalid ranges, month format, revenue, COGS and contribution reconciliation). All five intentionally injected error categories were detected. IQR flagged 2,342 high-revenue rows for review; no automatic deletion. Invalid data blocks reporting; statistical outliers require investigation.
+
+[Benchmark source](python/sql_quality_benchmark.py) · [Revenue query](sql/04_revenue.sql) · [Core integrity SQL](sql/07_data_quality.sql) · [Verified CI run](https://github.com/elizavetagheprasova-arch/marketplace-sales-sql-analytics/actions/runs/48226971997)
+
+Run after generating the portfolio dataset: `python python/sql_quality_benchmark.py --db data/analytics.sqlite`.
+
 ## Run
 From this directory:
 ```bash
