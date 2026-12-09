@@ -1,10 +1,41 @@
 # Senior Data Analytics | Elizaveta Cheprasova
 
-**Target role:** Senior Data Analyst | Business & Product Analytics | SQL, Python, Power BI | Unit Economics & Predictive Analytics.
+**Business impact through data: profitability, customer retention, inventory productivity and reporting efficiency.**
 
-[RU / EN portfolio and resume](index.html)
+[Live dashboards](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/projects/#dashboards) · [GMROI calculator](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/projects/gmroi/) · [CV RU](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/resume/) · [CV EN](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/resume-en/) · [Telegram](https://t.me/ElizavetaCheprasova)
 
-Seven reproducible cases informed by wholesale branch management experience (2022–2026). All datasets and calculated results are synthetic, not employer records. Historical results are self-reported and separate. Senior is a target role, not a historical job title.
+## Executive summary — 30 seconds
+
+I combine four years of wholesale management and commercial analytics with reproducible data products. My work addresses three executive questions: **where profit is lost, where working capital is tied up, and which actions improve performance.**
+
+| Business outcome | Result from reported branch experience | Method |
+|---|---:|---|
+| Reporting cycle | 8 h → 15 min (−96.9%; 32× faster) | KPI standardization, 1C/CRM/Excel reconciliation |
+| Purchase price, one SKU | RUB 365 → 210 (−42.47%; RUB 155/unit) | Supplier comparison and negotiation |
+| Procurement quotations | ~10% reduction over two months | Sourcing analysis |
+| Management indicators | ~40 → 10 key KPIs | Common calculation rules |
+
+These are reported work outcomes, not an independently audited financial statement. Aggregate cash savings and financial ROI require actual volume and investment-cost records.
+
+![Business impact charts: reporting time, pricing experiment, forecasting WAPE and GMROI](bi/impact-preview.svg)
+
+## Professional project experience — decisions and measurable analytical outputs
+
+The following are reproducible project calculations, distinct from historical employer outcomes.
+
+| Decision | Analytical solution | Calculated result / implication |
+|---|---|---|
+| Which customers need retention actions? | [Cohort analysis](sql/01_retention.sql), RFM | M1 retention 32.34%; segment follow-up by repeat-purchase behavior |
+| Is customer acquisition economically viable? | [Unit economics](sql/02_unit_economics.sql) | CAC RUB 2,438.73; observed contribution/CAC 18.0; median payback 3 months among recovered customers |
+| Should the larger discount roll out? | [Experiment analysis](sql/03_experiment.sql) | Conversion 33.95% → 41.60%, but contribution −RUB 22.48/client; avoid scaling based on conversion alone |
+| What drives revenue change? | [Revenue decomposition](sql/04_revenue.sql) | RUB 218.20M → 258.96M; frequency +34.28M, AOV +6.05M, customer base +0.44M |
+| Can demand planning be improved? | [Forecasting](sql/05_forecast.sql) | Holt–Winters WAPE 4.22% on a 12-month holdout; error metric, not a production accuracy guarantee |
+| Is inventory capital productive? | [Inventory analytics](sql/06_inventory.sql), [GMROI dashboard](gmroi/index.html) | GMROI 1.8837, turnover 2.9337×, DIO 124.42 days; separate GMROI calculation scenario 2.00 → 2.30 (+15%) |
+| Can decision data be trusted? | [Data quality](sql/07_data_quality.sql), Airflow, metric dictionary | Reconciliation and integrity checks across 150,000 generated order rows, 240,000 inventory records |
+
+**Decision principle:** optimize contribution and capital productivity, not vanity metrics. GMROI is gross profit relative to average inventory cost, not financial ROI. No unsupported realized ROI is claimed.
+
+[Complete RU/EN portfolio](index.html)
 
 ## Run
 From this directory:
@@ -19,7 +50,7 @@ SQL queries use SQLite. The generator creates 6,500 clients, 5,000 products, 150
 First observed order is not necessarily acquisition. Observed contribution/CAC is not predictive LTV. Stockouts are independently simulated; no causal claim about churn. The forecast predicts observed sales, not unconstrained demand. The experiment is synthetic; projected losses are scenario estimates. Power BI measures are specifications, not a native PBIX or a deployed corporate dashboard.
 
 ## Data Engineering & Data Governance
-- [Airflow DAG](airflow/dags/portfolio_etl.py) — manual synthetic ETL orchestration with retries and quality gates. Airflow runtime verification pending.
+- [Airflow DAG](airflow/dags/portfolio_etl.py) — manual synthetic ETL orchestration with retries and quality gates. Integration run passed: [GitHub Actions](https://github.com/elizavetagheprasova-arch/marketplace-sales-sql-analytics/actions/runs/48069509702).
 - [Airflow setup](airflow/README.md).
 - [Business metrics dictionary](governance/metrics_dictionary.csv) — 17 governed metrics.
 - [Governance methodology and lineage](governance/README.md).
