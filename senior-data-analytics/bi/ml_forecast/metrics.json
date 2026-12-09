@@ -1,0 +1,33 @@
+{
+  "alpha": 1,
+  "validation_mae": {
+    "seasonal_naive": 2342.5,
+    "moving_average_3": 1700.1111111111106,
+    "ridge": 298.6374521772336
+  },
+  "selected_on_validation": "ridge",
+  "holdout": {
+    "seasonal_naive": {
+      "MAE": 2452.75,
+      "RMSE": 2512.268745576396,
+      "WAPE": 0.13865439333697638,
+      "bias": -0.13865439333697638
+    },
+    "moving_average_3": {
+      "MAE": 2082.3333333333335,
+      "RMSE": 2245.069655770007,
+      "WAPE": 0.1177146733497899,
+      "bias": -0.020781121433102803
+    },
+    "ridge": {
+      "MAE": 431.8435093314708,
+      "RMSE": 526.1079779985289,
+      "WAPE": 0.02441219031815961,
+      "bias": -0.003083245024236952
+    }
+  },
+  "forecast_horizon_months": 1,
+  "test_months": 12,
+  "target": "observed units sold; not unconstrained demand",
+  "note": "Portfolio scenario. One-step rolling forecasts use realized previous months; not a fixed 12-month forecast."
+}
