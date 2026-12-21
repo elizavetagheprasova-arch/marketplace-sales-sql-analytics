@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="264" viewBox="0 0 760 264" role="img" aria-labelledby="title description">
+<title id="title">A/B-тест скидки</title><desc id="description">Конверсия в покупку. Скидка 5% 33,95%, Скидка 15% 41,60%. Маржинальный доход на участника. Скидка 5% 84,88 ₽, Скидка 15% 62,40 ₽</desc>
+<rect width="760" height="264" fill="#f3f6fa" rx="12"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#162f47">
+<text x="22" y="32" font-size="19" font-weight="bold">Конверсия в покупку</text>
+<text x="22" y="66" font-size="16">Скидка 5%</text>
+<rect x="250" y="50" width="390" height="19" rx="3" fill="#dfe7ef"/>
+<rect x="250" y="50" width="264.81" height="19" rx="2" fill="#466aa1"/>
+<text x="738" y="66" font-size="17" font-weight="bold" text-anchor="end" fill="#466aa1">33,95%</text>
+<text x="22" y="104" font-size="16">Скидка 15%</text>
+<rect x="250" y="88" width="390" height="19" rx="3" fill="#dfe7ef"/>
+<rect x="250" y="88" width="324.48" height="19" rx="2" fill="#00756c"/>
+<text x="738" y="104" font-size="17" font-weight="bold" text-anchor="end" fill="#00756c">41,60%</text>
+<text x="22" y="156" font-size="19" font-weight="bold">Маржинальный доход на участника</text>
+<text x="22" y="190" font-size="16">Скидка 5%</text>
+<rect x="250" y="174" width="390" height="19" rx="3" fill="#dfe7ef"/>
+<rect x="250" y="174" width="331.01" height="19" rx="2" fill="#466aa1"/>
+<text x="738" y="190" font-size="17" font-weight="bold" text-anchor="end" fill="#466aa1">84,88 ₽</text>
+<text x="22" y="228" font-size="16">Скидка 15%</text>
+<rect x="250" y="212" width="390" height="19" rx="3" fill="#dfe7ef"/>
+<rect x="250" y="212" width="243.36" height="19" rx="2" fill="#00756c"/>
+<text x="738" y="228" font-size="17" font-weight="bold" text-anchor="end" fill="#00756c">62,40 ₽</text>
+</g>
+</svg>

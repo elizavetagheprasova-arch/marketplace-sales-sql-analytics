@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="178" viewBox="0 0 760 178" role="img" aria-labelledby="title description">
+<title id="title">Рост выручки</title><desc id="description">Вклад в прирост выручки, млн ₽. Активные клиенты +0,44, Частота заказов +34,28, Средний чек +6,05</desc>
+<rect width="760" height="178" fill="#f3f6fa" rx="12"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#162f47">
+<text x="22" y="32" font-size="19" font-weight="bold">Вклад в прирост выручки, млн ₽</text>
+<text x="22" y="66" font-size="16">Активные клиенты</text>
+<rect x="250" y="50" width="390" height="19" rx="3" fill="#dfe7ef"/>
+<rect x="250" y="50" width="4.88" height="19" rx="2" fill="#466aa1"/>
+<text x="738" y="66" font-size="17" font-weight="bold" text-anchor="end" fill="#466aa1">+0,44</text>
+<text x="22" y="104" font-size="16">Частота заказов</text>
+<rect x="250" y="88" width="390" height="19" rx="3" fill="#dfe7ef"/>
+<rect x="250" y="88" width="382.01" height="19" rx="2" fill="#00756c"/>
+<text x="738" y="104" font-size="17" font-weight="bold" text-anchor="end" fill="#00756c">+34,28</text>
+<text x="22" y="142" font-size="16">Средний чек</text>
+<rect x="250" y="126" width="390" height="19" rx="3" fill="#dfe7ef"/>
+<rect x="250" y="126" width="67.37" height="19" rx="2" fill="#466aa1"/>
+<text x="738" y="142" font-size="17" font-weight="bold" text-anchor="end" fill="#466aa1">+6,05</text>
+</g>
+</svg>

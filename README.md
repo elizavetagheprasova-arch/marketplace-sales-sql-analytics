@@ -4,6 +4,18 @@
 
 [Сайт-резюме](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/) · [Дашборды](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/projects/) · [Senior Data Analytics](senior-data-analytics/README.md)
 
+## Проекты из резюме
+
+В каждом разборе есть график, выводы и ссылки на код. Все пять проектов выполнены на синтетических данных.
+
+| Проект | Основной результат |
+| :--- | :--- |
+| [A/B-тест скидки](senior-data-analytics/cases/discount/README.md) | Скидка 15% снизила маржинальный доход на 22,48 ₽ на участника. |
+| [Рост выручки](senior-data-analytics/cases/revenue/README.md) | Частота покупок объясняет 84% прироста выручки. |
+| [Прогноз продаж](senior-data-analytics/cases/forecast/README.md) | Ошибка прогноза на месяц у Ridge составила 2,44% по WAPE. |
+| [Оптимизация SQL](senior-data-analytics/cases/sql/README.md) | Покрывающий индекс ускорил месячный запрос в 20,33 раза в тесте SQLite. |
+| [Подготовка данных](senior-data-analytics/cases/etl/README.md) | При тестировании проверки обнаружили все пять типов внесённых ошибок. |
+
 ## Problem — бизнес-задача
 Рост оборота или конверсии не гарантирует рост прибыли. Руководителю нужны объяснение потерь маржи, приоритеты закупок и надёжная управленческая отчётность.
 

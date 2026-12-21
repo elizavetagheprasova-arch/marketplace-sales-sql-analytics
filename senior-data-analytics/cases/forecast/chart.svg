@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="178" viewBox="0 0 760 178" role="img" aria-labelledby="title description">
+<title id="title">Прогноз продаж</title><desc id="description">Ошибка прогноза WAPE, меньше — лучше. Тот же месяц год назад 13,87%, Среднее за 3 месяца 11,77%, Ridge 2,44%</desc>
+<rect width="760" height="178" fill="#f3f6fa" rx="12"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#162f47">
+<text x="22" y="32" font-size="19" font-weight="bold">Ошибка прогноза WAPE, меньше — лучше</text>
+<text x="22" y="66" font-size="16">Тот же месяц год назад</text>
+<rect x="250" y="50" width="390" height="19" rx="3" fill="#dfe7ef"/>
+<rect x="250" y="50" width="360.50" height="19" rx="2" fill="#466aa1"/>
+<text x="738" y="66" font-size="17" font-weight="bold" text-anchor="end" fill="#466aa1">13,87%</text>
+<text x="22" y="104" font-size="16">Среднее за 3 месяца</text>
+<rect x="250" y="88" width="390" height="19" rx="3" fill="#dfe7ef"/>
+<rect x="250" y="88" width="306.06" height="19" rx="2" fill="#466aa1"/>
+<text x="738" y="104" font-size="17" font-weight="bold" text-anchor="end" fill="#466aa1">11,77%</text>
+<text x="22" y="142" font-size="16">Ridge</text>
+<rect x="250" y="126" width="390" height="19" rx="3" fill="#dfe7ef"/>
+<rect x="250" y="126" width="63.47" height="19" rx="2" fill="#00756c"/>
+<text x="738" y="142" font-size="17" font-weight="bold" text-anchor="end" fill="#00756c">2,44%</text>
+</g>
+</svg>
