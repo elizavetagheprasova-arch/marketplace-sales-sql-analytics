@@ -1,86 +1,10 @@
-# Senior Data Analytics | Elizaveta Cheprasova
-
-**Business analytics portfolio · Profitability, demand forecasting, retention, inventory and data engineering**
+# Elizaveta Cheprasova | Data Analyst · Business & Operations Analytics
 
 [Live portfolio](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/projects/) · [Interactive forecasts](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/projects/ml-forecast/) · [CV](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/resume-en/)
 
-## Problem
-Growth in turnover or conversion does not necessarily translate into profit. The business needs to identify margin leakage, improve inventory capital productivity and produce reliable KPIs quickly.
+## Analytics projects
 
-## Data
-Reproducible project dataset: 150,000 order rows, 6,500 customer IDs, 5,000 SKUs, 240,000 monthly inventory records and 4,000 experiment participants. Data generated deterministically for the project; no historical employer records are published. [Generator](python/build_data.py).
-
-## Approach
-SQL aggregation, cohorts and RFM, contribution-based unit economics, statistical experiments, rolling forecast validation, dimensional modelling, Airflow and pre-analysis integrity checks. [SQL](sql/) · [Python](python/) · [Airflow](airflow/).
-
-## Results
-
-| Project result | Decision |
-|---|---|
-| Forecast WAPE 2.44% vs 13.87% | Pilot forecast-led replenishment |
-| Conversion +7.65 pp; contribution −RUB 22.48/client | Evaluate discounts by contribution |
-| SQL query 20.33× faster; financial totals unchanged | Optimize selective reporting with measured query plans |
-| Data integrity 11/11; injected errors 5/5 detected | Block unreliable data before reporting |
-
-![Key project insights](bi/impact-preview.svg)
-
-## Business Value
-
-- **Working capital:** use forecast-driven replenishment and GMROI to identify slow-moving stock and prioritize purchasing.
-- **Profit protection:** evaluate price changes by contribution, not conversion alone. In the pricing scenario, a rollout to 10,000 participants at the observed difference implies approximately RUB 224,800 less contribution, assuming the same effect.
-- **Operating efficiency:** reporting time fell from 8 hours to 15 minutes in reported branch experience; the separate SQL benchmark reduced median query latency by 95.08%.
-- **Potential financial impact:** inventory savings = reduction in average inventory × annual carrying-cost rate; procurement savings = unit-cost reduction × purchased quantity. Actual ROI requires measured savings and implementation costs.
-
-## Key Insights
-
-| Finding | Management decision |
-|---|---|
-| Conversion 33.95% → 41.60%, contribution −RUB 22.48 per assigned client | Do not scale the discount on conversion alone. |
-| Ridge WAPE 2.44% versus seasonal naive 13.87% | Pilot forecast-driven replenishment and monitor stockouts and realized margin. |
-| Revenue decomposition: frequency +RUB 34.28M in the project calculation | Test repeat-purchase initiatives before allocating acquisition spend. |
-| 20.33× faster selective SQL query; financial totals unchanged | Use measured query plans and reconciliation before scaling reporting. |
-
-## Data Architecture
-
-```mermaid
-flowchart LR
-  A[Source tables / CSV] --> B[Python ingestion]
-  B --> C[SQLite staging]
-  C --> D[Quality gate]
-  D --> E[SQL facts and dimensions]
-  E --> F[KPI marts and forecasts]
-  F --> G[HTML dashboards / CSV / BI specifications]
-  D --> H[Investigate exceptions]
-```
-
-The reproducible implementation uses [data generation](python/build_data.py), [quality checks](python/sql_quality_benchmark.py), [SQL transformations](sql/), [dimensional modelling](python/extend_analytics.py), [forecasting](python/ml_forecast.py) and [Airflow orchestration](airflow/). The 1C/CRM/Excel reconciliation is professional work context; this pipeline is the separate portfolio implementation. The quality gate runs independently; the existing Airflow DAG has its own output verification. Power BI measures are specifications rather than a deployed native report.
-
-## Executive Summary — decisions first
-
-The pricing experiment shows that conversion growth can destroy contribution margin: a larger discount lifted conversion from 33.95% to 41.60% but reduced contribution by RUB 22.48 per assigned client. Prioritize contribution margin and inventory capital productivity rather than conversion or revenue alone. In the forecast project, Ridge Regression delivered 2.44% WAPE versus 13.87% for seasonal naive in a 12-month rolling one-step evaluation. Use this evidence to pilot forecast-driven replenishment, monitor stock availability and measure realized margin before scaling; model results are scenario calculations, separate from historical employer outcomes.
-
-**Business impact through data: profitability, customer retention, inventory productivity and reporting efficiency.**
-
-[Live dashboards](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/projects/#dashboards) · [GMROI calculator](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/projects/gmroi/) · [CV RU](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/resume/) · [CV EN](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/resume-en/) · [Telegram](https://t.me/ElizavetaCheprasova)
-
-## Executive summary — 30 seconds
-
-I combine four years of wholesale management and commercial analytics with reproducible data products. My work addresses three executive questions: **where profit is lost, where working capital is tied up, and which actions improve performance.**
-
-| Business outcome | Result from reported branch experience | Method |
-|---|---:|---|
-| Reporting cycle | 8 h → 15 min (−96.9%; 32× faster) | KPI standardization, 1C/CRM/Excel reconciliation |
-| Purchase price, one SKU | RUB 365 → 210 (−42.47%; RUB 155/unit) | Supplier comparison and negotiation |
-| Procurement quotations | ~10% reduction over two months | Sourcing analysis |
-| Management indicators | ~40 → 10 key KPIs | Common calculation rules |
-
-These are reported work outcomes, not an independently audited financial statement. Aggregate cash savings and financial ROI require actual volume and investment-cost records.
-
-![Product funnel conversion and revenue drivers](bi/growth-drivers.svg)
-
-## Professional project experience — decisions and measurable analytical outputs
-
-The following are reproducible project calculations, distinct from historical employer outcomes.
+I use sales, customer and stock data to decide when to reorder, how to evaluate a discount and which figures to check before sharing a report.
 
 | Decision | Analytical solution | Calculated result / implication |
 |---|---|---|
@@ -88,11 +12,13 @@ The following are reproducible project calculations, distinct from historical em
 | Is customer acquisition economically viable? | [Unit economics](sql/02_unit_economics.sql) | CAC RUB 2,438.73; observed contribution/CAC 18.0; median payback 3 months among recovered customers |
 | Should the larger discount roll out? | [Experiment analysis](sql/03_experiment.sql) | Conversion 33.95% → 41.60%, but contribution −RUB 22.48/client; avoid scaling based on conversion alone |
 | What drives revenue change? | [Revenue decomposition](sql/04_revenue.sql) | RUB 218.20M → 258.96M; frequency +34.28M, AOV +6.05M, customer base +0.44M |
-| Can demand planning be improved? | [Forecasting](sql/05_forecast.sql) | Holt–Winters WAPE 4.22% on a 12-month holdout; error metric, not a production accuracy guarantee |
+| Can demand planning be improved? | [Forecasting](sql/05_forecast.sql) | Holt–Winters WAPE 4.22% on a 12-month holdout |
 | Is inventory capital productive? | [Inventory analytics](sql/06_inventory.sql), [GMROI dashboard](gmroi/index.html) | GMROI 1.8837, turnover 2.9337×, DIO 124.42 days; separate GMROI calculation scenario 2.00 → 2.30 (+15%) |
 | Can decision data be trusted? | [Data quality](sql/07_data_quality.sql), Airflow, metric dictionary | Reconciliation and integrity checks across 150,000 generated order rows, 240,000 inventory records |
 
-**Decision principle:** optimize contribution and capital productivity, not vanity metrics. GMROI is gross profit relative to average inventory cost, not financial ROI. No unsupported realized ROI is claimed.
+The calculations use synthetic data. [Generate the dataset](python/build_data.py) and [run the checks](#run).
+
+GMROI is gross profit relative to average inventory cost, not financial ROI. No unsupported realized ROI is claimed.
 
 [Complete RU/EN portfolio](index.html)
 
@@ -108,7 +34,7 @@ The following are reproducible project calculations, distinct from historical em
 | Revenue, RUB | 21,760,754.58 | 21,760,754.58 |
 | Contribution, RUB | 8,322,641.58 | 8,322,641.58 |
 
-**20.33× faster; 95.08% lower latency** in the recorded benchmark on 150,000 generated order rows (SQLite 3.46.1). Result equivalence: PASS. A selective month query benefits from the index; broader ranges may prefer a scan. Write and storage overhead were not measured. This is a project benchmark, not an employer production SLA.
+**20.33× faster; 95.08% lower latency** in the recorded benchmark on 150,000 generated order rows (SQLite 3.46.1). Result equivalence: PASS. A selective month query benefits from the index; broader ranges may prefer a scan. Write and storage overhead were not measured.
 
 **Data integrity:** 11 blocking checks passed with zero failures (duplicate IDs, required NULLs, orphan keys, invalid ranges, month format, revenue, COGS and contribution reconciliation). All five intentionally injected error categories were detected. IQR flagged 2,342 high-revenue rows for review; no automatic deletion. Invalid data blocks reporting; statistical outliers require investigation.
 
@@ -129,7 +55,7 @@ SQL queries use SQLite. The generator creates 6,500 clients, 5,000 products, 150
 First observed order is not necessarily acquisition. Observed contribution/CAC is not predictive LTV. Stockouts are independently simulated; no causal claim about churn. The forecast predicts observed sales, not unconstrained demand. The experiment is synthetic; projected losses are scenario estimates. Power BI measures are specifications, not a native PBIX or a deployed corporate dashboard.
 
 ## Data Engineering & Data Governance
-- [Airflow DAG](airflow/dags/portfolio_etl.py) — manual synthetic ETL orchestration with retries and quality gates. Integration run passed: [GitHub Actions](https://github.com/elizavetagheprasova-arch/marketplace-sales-sql-analytics/actions/runs/48069509702).
+- [Airflow DAG](airflow/dags/portfolio_etl.py) — manual ETL orchestration with retries and quality gates. Integration run passed: [GitHub Actions](https://github.com/elizavetagheprasova-arch/marketplace-sales-sql-analytics/actions/runs/48069509702).
 - [Airflow setup](airflow/README.md).
 - [Business metrics dictionary](governance/metrics_dictionary.csv) — 17 governed metrics.
 - [Governance methodology and lineage](governance/README.md).
@@ -144,7 +70,7 @@ First observed order is not necessarily acquisition. Observed contribution/CAC i
 - [Implementation](python/extend_analytics.py) · [Automated verification](python/test_extension.py).
 - Run `python python/test_extension.py` from this directory; then `python python/extend_analytics.py --data data --out bi/advanced` after generating the portfolio data.
 - Outputs: customer RFM scores, normalized dimensional SQLite database, reconciled sales totals, GMROI comparison over two complete 12-month periods and Welch's test with MDE.
-- The 15% GMROI test verifies the formula on a controlled fixture, not a historical company result.
+- The 15% GMROI test verifies the formula on a controlled fixture.
 
 ## ML Demand Forecasting — statistical modelling
 
