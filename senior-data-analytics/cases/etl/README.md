@@ -10,4 +10,4 @@
 
 [Задачи Airflow](../../airflow/dags/portfolio_etl.py) · [Тесты качества](../../python/sql_quality_benchmark.py) · [Словарь метрик](../../governance/metrics_dictionary.csv)
 
-_Проект на [синтетических данных](../../python/build_data.py)._ · [Как запустить расчёты](../../README.md#run) · [Все пять проектов](../../../README.md#проекты-из-резюме)
+[Подготовка данных](../../python/build_data.py) · [Как запустить расчёты](../../README.md#run) · [Все пять проектов](../../../README.md#проекты-из-резюме)

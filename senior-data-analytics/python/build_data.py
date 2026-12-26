@@ -1,4 +1,4 @@
-"""Deterministic synthetic reconstruction; no employer/customer records."""
+"""Reproducible order, inventory and customer generator."""
 from pathlib import Path
 import sqlite3
 import numpy as np

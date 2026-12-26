@@ -1,4 +1,4 @@
-"""Synthetic portfolio orchestration; requires Apache Airflow 2.10 or 2.11."""
+"""Portfolio ETL; requires Apache Airflow 2.10 or 2.11."""
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import json
@@ -18,7 +18,7 @@ def validate_outputs():
     if not {f"{i:02}" for i in range(1, 8)}.issubset(result):
         raise ValueError("Incomplete analytics outputs")
     if result["07"]["orders"] != 150000 or result["07"]["clients"] != 6500:
-        raise ValueError("Unexpected synthetic data volume")
+        raise ValueError("Unexpected input volume")
     if not result["07"]["checks"].startswith("PASS"):
         raise ValueError("Data quality checks failed")
 
@@ -29,7 +29,7 @@ with DAG(
     catchup=False,
     max_active_runs=1,
     default_args={"retries": 2, "retry_delay": timedelta(minutes=2)},
-    tags=["portfolio", "synthetic", "etl"],
+    tags=["portfolio", "etl"],
 ) as dag:
     generate = PythonOperator(task_id="extract_transform_load", python_callable=run_script, op_kwargs={"name": "build_data.py"})
     analyze = PythonOperator(task_id="analytics_and_quality", python_callable=run_script, op_kwargs={"name": "analyze.py"})

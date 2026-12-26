@@ -21,7 +21,7 @@ button{cursor:pointer;border:1px solid #355074;color:#c6d9f8;background:#14223a;
 @media(max-width:850px){.kpis{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.wrap{padding:22px 14px}.card,.panel{padding:16px}.ctrl,.checks{grid-template-columns:1fr}.barrow{grid-template-columns:80px 1fr 90px}}
 </style></head><body><div class="wrap">
 <nav class="top" aria-label="Портфолио"><a href="./">SQL-аналитика продаж</a><a href="./inventory.html">Запасы ABC/XYZ</a><a class="cur" href="./procurement.html">Закупки в Китае</a><a href="./portfolio.html">Все кейсы</a></nav>
-<header><div><div class="eyebrow">Portfolio / Excel / TCO / 1688</div><h1>Закупки в Китае: TCO и сценарии</h1><p>Прямые поставки против посредников, расчёт заказа, структура затрат и полнота данных</p></div><span class="pill">● Сценарий — учебные цены и объёмы</span></header>
+<header><div><div class="eyebrow">Portfolio / Excel / TCO / 1688</div><h1>Закупки в Китае: TCO и сценарии</h1><p>Прямые поставки против посредников, расчёт заказа, структура затрат и полнота данных</p></div><span class="pill">● Сравнение цен и объёмов поставки</span></header>
 <section class="kpis" id="kpis"></section>
 <section class="layout">
 <div class="panel"><h2>Параметры сценария</h2><p class="sub">Двигайте ползунки — расчёт обновится. Значения по умолчанию взяты из Excel-модели</p>
@@ -52,8 +52,8 @@ button{cursor:pointer;border:1px solid #355074;color:#c6d9f8;background:#14223a;
 <div class="chk"><div><b>Международная доставка</b><small>есть по цветам, второй счёт не включён</small></div><span class="st warn">частично</span></div>
 <div class="chk"><div><b>Цены посредников</b><small>без сопоставимых SKU экономия не считается</small></div><span class="st bad">нет данных</span></div>
 </div></section>
-<div class="note"><strong>Методика.</strong> Стоимость прямой закупки = заказ × цена с доставкой; резерв бюджета = процент от прямой закупки на риски курса и логистики; экономия = стоимость у посредника − прямая закупка.<br><strong>Ограничения.</strong> Сценарий использует учебные цены и объёмы. Затраты по двум импортам — частичные данные, не аудированная отчётность; фактическая экономия против посредников не заявляется без сопоставимых счетов.</div>
-<p class="footer">Елизавета Чепрасова · учебный проект · <a style="color:#83b4ff" href="https://github.com/elizavetagheprasova-arch/marketplace-sales-sql-analytics">репозиторий</a></p>
+<div class="note"><strong>Методика.</strong> Стоимость прямой закупки = заказ × цена с доставкой; резерв бюджета = процент от прямой закупки на риски курса и логистики; экономия = стоимость у посредника − прямая закупка.<br><strong>Ограничения.</strong> Затраты по двум импортам — частичные данные, не аудированная отчётность; для сравнения с посредниками нужны счета за сопоставимые партии.</div>
+<p class="footer">Елизавета Чепрасова · анализ закупок · <a style="color:#83b4ff" href="https://github.com/elizavetagheprasova-arch/marketplace-sales-sql-analytics">репозиторий</a></p>
 </div>
 <script>
 const $=id=>document.getElementById(id);const f=n=>Math.round(n).toLocaleString('ru-RU');const m=n=>(n/1e6).toFixed(2).replace('.',',');

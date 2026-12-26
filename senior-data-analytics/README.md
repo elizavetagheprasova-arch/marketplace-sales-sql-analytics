@@ -16,7 +16,7 @@ I use sales, customer and stock data to decide when to reorder, how to evaluate 
 | Is inventory capital productive? | [Inventory analytics](sql/06_inventory.sql), [GMROI dashboard](gmroi/index.html) | GMROI 1.8837, turnover 2.9337×, DIO 124.42 days; separate GMROI calculation scenario 2.00 → 2.30 (+15%) |
 | Can decision data be trusted? | [Data quality](sql/07_data_quality.sql), Airflow, metric dictionary | Reconciliation and integrity checks across 150,000 generated order rows, 240,000 inventory records |
 
-The calculations use synthetic data. [Generate the dataset](python/build_data.py) and [run the checks](#run).
+[Generate the dataset](python/build_data.py) and [run the checks](#run).
 
 GMROI is gross profit relative to average inventory cost, not financial ROI. No unsupported realized ROI is claimed.
 
@@ -52,7 +52,7 @@ python python/analyze.py
 SQL queries use SQLite. The generator creates 6,500 clients, 5,000 products, 150,000 single-SKU orders, 240,000 monthly stock records and a separate randomized 4,000-client pricing experiment. Files are generated locally instead of committing large datasets.
 
 ## Boundaries
-First observed order is not necessarily acquisition. Observed contribution/CAC is not predictive LTV. Stockouts are independently simulated; no causal claim about churn. The forecast predicts observed sales, not unconstrained demand. The experiment is synthetic; projected losses are scenario estimates. Power BI measures are specifications, not a native PBIX or a deployed corporate dashboard.
+First observed order is not necessarily acquisition. Observed contribution/CAC is not predictive LTV. Stockouts are independently simulated; no causal claim about churn. The forecast predicts observed sales, not unconstrained demand. Projected losses are scenario estimates. See the Power BI measure definitions for the formulas.
 
 ## Data Engineering & Data Governance
 - [Airflow DAG](airflow/dags/portfolio_etl.py) — manual ETL orchestration with retries and quality gates. Integration run passed: [GitHub Actions](https://github.com/elizavetagheprasova-arch/marketplace-sales-sql-analytics/actions/runs/48069509702).

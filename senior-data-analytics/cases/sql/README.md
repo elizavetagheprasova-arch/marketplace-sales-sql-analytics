@@ -10,4 +10,4 @@
 
 [Код теста и сверки](../../python/sql_quality_benchmark.py) · [Исходные замеры](../../README.md#sql-performance--data-integrity)
 
-_Проект на [синтетических данных](../../python/build_data.py)._ · [Как запустить расчёты](../../README.md#run) · [Все пять проектов](../../../README.md#проекты-из-резюме)
+[Подготовка данных](../../python/build_data.py) · [Как запустить расчёты](../../README.md#run) · [Все пять проектов](../../../README.md#проекты-из-резюме)

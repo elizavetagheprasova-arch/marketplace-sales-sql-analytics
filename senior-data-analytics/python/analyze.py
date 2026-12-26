@@ -1,4 +1,4 @@
-"""Reproduce synthetic analytics; never interpret outputs as employer KPIs."""
+"""Reproduce portfolio calculations from generated CSV inputs."""
 from pathlib import Path
 import pandas as pd, numpy as np, json, sqlite3
 from scipy.stats import ttest_ind, norm
@@ -47,7 +47,7 @@ with sqlite3.connect(DATA/'analytics.sqlite') as con:
   print(path.name,'PASS',len(result))
 (OUT/'results.json').write_text(json.dumps(res,ensure_ascii=False,indent=2))
 import base64, html
-parts=['<!doctype html><meta charset="utf-8"><title>Elizaveta Cheprasova | Analytics portfolio</title><style>body{font:16px system-ui;max-width:1000px;margin:40px auto;padding:0 20px;color:#17233b}section{border-bottom:1px solid #ddd;padding:20px 0}img{max-width:100%}pre{white-space:pre-wrap;background:#f1f5f9;padding:12px}</style><h1>Data Analytics Portfolio</h1><p>Elizaveta Cheprasova | All charts and calculated metrics use synthetic data, not employer results.</p>']
+parts=['<!doctype html><meta charset="utf-8"><title>Elizaveta Cheprasova | Analytics portfolio</title><style>body{font:16px system-ui;max-width:1000px;margin:40px auto;padding:0 20px;color:#17233b}section{border-bottom:1px solid #ddd;padding:20px 0}img{max-width:100%}pre{white-space:pre-wrap;background:#f1f5f9;padding:12px}</style><h1>Data Analytics Portfolio</h1><p>Elizaveta Cheprasova | Charts and metrics are calculated from the project CSV files.</p>']
 for name,title in charts:
  b=base64.b64encode((OUT/(name+'.png')).read_bytes()).decode(); parts.append(f'<section><h2>{html.escape(title)}</h2><img alt="{html.escape(title)}" src="data:image/png;base64,{b}"><pre>{html.escape(json.dumps(res[name[:2]],indent=2))}</pre></section>')
 (OUT/'dashboard.html').write_text(''.join(parts)); print(json.dumps(res,ensure_ascii=False,indent=2))

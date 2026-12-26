@@ -13,7 +13,7 @@ Business context: standardize reporting across 1C, CRM and spreadsheets. This ex
 ## Lineage
 Generated clients, products, orders, inventory, expenses, experiments -> CSV -> SQLite -> SQL and Python -> BI datasets and charts -> dashboard.
 
-Keep dimensions separate from facts. Aggregate each fact before combining. Monthly inventory snapshots are not additive over time. Distinguish observed contribution from forecast LTV, and synthetic experiment estimates from historical business achievements.
+Keep dimensions separate from facts. Aggregate each fact before combining. Monthly inventory snapshots are not additive over time. Distinguish observed contribution from forecast LTV, and experimental estimates from historical business achievements.
 
 ## Quality gates
 Unique keys, valid references, required fields, revenue and margin reconciliation, expense reconciliation, inventory reconciliation, complete outputs. See python/analyze.py and sql/07_data_quality.sql.

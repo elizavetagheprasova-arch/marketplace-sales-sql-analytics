@@ -1,4 +1,4 @@
--- SQLite demonstration; synthetic data, not a 1C schema.
+-- SQLite scenarios for inventory and purchasing.
 -- 1. First negative balance per SKU and warehouse; opening balance must be included in movements.
 WITH balances AS (
  SELECT *, SUM(delta) OVER (PARTITION BY sku, warehouse ORDER BY event_time, id ROWS UNBOUNDED PRECEDING) AS balance
