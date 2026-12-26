@@ -35,14 +35,14 @@ jobs:
           from airflow.models import DagBag
           bag = DagBag(dag_folder=os.environ['AIRFLOW__CORE__DAGS_FOLDER'], include_examples=False)
           assert not bag.import_errors, bag.import_errors
-          dag = bag.get_dag('portfolio_synthetic_etl')
+          dag = bag.get_dag('portfolio_csv_etl')
           assert dag is not None
           assert set(dag.task_ids) == {'extract_transform_load','analytics_and_quality','verify_outputs'}
           assert dag.get_task('extract_transform_load').downstream_task_ids == {'analytics_and_quality'}
           assert dag.get_task('analytics_and_quality').downstream_task_ids == {'verify_outputs'}
           PY
       - name: Execute actual Airflow DAG
-        run: airflow dags test portfolio_synthetic_etl 2026-01-01
+        run: airflow dags test portfolio_csv_etl 2026-01-01
       - name: Assert successful run and complete output
         run: |
           python - <<'PY'
@@ -51,7 +51,7 @@ jobs:
           from airflow.models import DagRun
           from airflow.utils.session import create_session
           with create_session() as session:
-              runs = session.query(DagRun).filter(DagRun.dag_id == 'portfolio_synthetic_etl').all()
+              runs = session.query(DagRun).filter(DagRun.dag_id == 'portfolio_csv_etl').all()
               assert runs and any(r.state == 'success' for r in runs), [(r.run_id, r.state) for r in runs]
           r = json.loads((Path(os.environ['PORTFOLIO_ROOT'])/'bi/results.json').read_text())
           assert set(r) == {f'{i:02}' for i in range(1,8)}

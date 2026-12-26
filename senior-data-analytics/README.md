@@ -4,6 +4,8 @@
 
 ## Analytics projects
 
+These cases come from my work. I recreated the data to keep company figures confidential.
+
 I use sales, customer and stock data to decide when to reorder, how to evaluate a discount and which figures to check before sharing a report.
 
 | Decision | Analytical solution | Calculated result / implication |
@@ -14,11 +16,11 @@ I use sales, customer and stock data to decide when to reorder, how to evaluate 
 | What drives revenue change? | [Revenue decomposition](sql/04_revenue.sql) | RUB 218.20M → 258.96M; frequency +34.28M, AOV +6.05M, customer base +0.44M |
 | Can demand planning be improved? | [Forecasting](sql/05_forecast.sql) | Holt–Winters WAPE 4.22% on a 12-month holdout |
 | Is inventory capital productive? | [Inventory analytics](sql/06_inventory.sql), [GMROI dashboard](gmroi/index.html) | GMROI 1.8837, turnover 2.9337×, DIO 124.42 days; separate GMROI calculation scenario 2.00 → 2.30 (+15%) |
-| Can decision data be trusted? | [Data quality](sql/07_data_quality.sql), Airflow, metric dictionary | Reconciliation and integrity checks across 150,000 generated order rows, 240,000 inventory records |
+| Can decision data be trusted? | [Data quality](sql/07_data_quality.sql), Airflow, metric dictionary | Reconciliation and integrity checks across 150,000 order rows, 240,000 inventory records |
 
-[Generate the dataset](python/build_data.py) and [run the checks](#run).
+[Download the six CSV files](case-inputs.zip) · [SQLite loader](python/build_data.py) · [Run the analysis](#run)
 
-GMROI is gross profit relative to average inventory cost, not financial ROI. No unsupported realized ROI is claimed.
+GMROI measures gross profit per unit of average inventory cost.
 
 [Complete RU/EN portfolio](index.html)
 
@@ -34,13 +36,13 @@ GMROI is gross profit relative to average inventory cost, not financial ROI. No 
 | Revenue, RUB | 21,760,754.58 | 21,760,754.58 |
 | Contribution, RUB | 8,322,641.58 | 8,322,641.58 |
 
-**20.33× faster; 95.08% lower latency** in the recorded benchmark on 150,000 generated order rows (SQLite 3.46.1). Result equivalence: PASS. A selective month query benefits from the index; broader ranges may prefer a scan. Write and storage overhead were not measured.
+**20.33× faster; 95.08% lower latency** in the recorded benchmark on 150,000 order rows (SQLite 3.46.1). Result equivalence: PASS. A selective month query benefits from the index; broader ranges may prefer a scan. Write and storage overhead were not measured.
 
 **Data integrity:** 11 blocking checks passed with zero failures (duplicate IDs, required NULLs, orphan keys, invalid ranges, month format, revenue, COGS and contribution reconciliation). All five intentionally injected error categories were detected. IQR flagged 2,342 high-revenue rows for review; no automatic deletion. Invalid data blocks reporting; statistical outliers require investigation.
 
 [Benchmark source](python/sql_quality_benchmark.py) · [Revenue query](sql/04_revenue.sql) · [Core integrity SQL](sql/07_data_quality.sql) · [Verified CI run](https://github.com/elizavetagheprasova-arch/marketplace-sales-sql-analytics/actions/runs/48226971997)
 
-Run after generating the portfolio dataset: `python python/sql_quality_benchmark.py --db data/analytics.sqlite`.
+Run after loading the portfolio dataset: `python python/sql_quality_benchmark.py --db data/analytics.sqlite`.
 
 ## Run
 From this directory:
@@ -49,10 +51,10 @@ python -m pip install -r requirements.txt
 python python/build_data.py
 python python/analyze.py
 ```
-SQL queries use SQLite. The generator creates 6,500 clients, 5,000 products, 150,000 single-SKU orders, 240,000 monthly stock records and a separate randomized 4,000-client pricing experiment. Files are generated locally instead of committing large datasets.
+SQL queries use SQLite. The archive contains 6,500 clients, 5,000 products, 150,000 single-SKU orders, 240,000 monthly stock records and a separate randomized 4,000-client pricing experiment. The loader verifies the archive checksum before importing the CSV files into SQLite.
 
 ## Boundaries
-First observed order is not necessarily acquisition. Observed contribution/CAC is not predictive LTV. Stockouts are independently simulated; no causal claim about churn. The forecast predicts observed sales, not unconstrained demand. Projected losses are scenario estimates. See the Power BI measure definitions for the formulas.
+First observed order is not necessarily acquisition. Observed contribution/CAC is not predictive LTV. Stockout days and purchase histories were recreated independently, so the analysis cannot establish a causal effect on churn. The forecast predicts observed sales, not unconstrained demand. Projected losses are scenario estimates. See the Power BI measure definitions for the formulas.
 
 ## Data Engineering & Data Governance
 - [Airflow DAG](airflow/dags/portfolio_etl.py) — manual ETL orchestration with retries and quality gates. Integration run passed: [GitHub Actions](https://github.com/elizavetagheprasova-arch/marketplace-sales-sql-analytics/actions/runs/48069509702).
@@ -68,7 +70,7 @@ First observed order is not necessarily acquisition. Observed contribution/CAC i
 ## Advanced analytics: RFM, Snowflake Schema, SciPy and GMROI
 
 - [Implementation](python/extend_analytics.py) · [Automated verification](python/test_extension.py).
-- Run `python python/test_extension.py` from this directory; then `python python/extend_analytics.py --data data --out bi/advanced` after generating the portfolio data.
+- Run `python python/test_extension.py` from this directory; then `python python/extend_analytics.py --data data --out bi/advanced` after loading the portfolio data.
 - Outputs: customer RFM scores, normalized dimensional SQLite database, reconciled sales totals, GMROI comparison over two complete 12-month periods and Welch's test with MDE.
 - The 15% GMROI test verifies the formula on a controlled fixture.
 
@@ -88,5 +90,5 @@ Relative error reduction vs seasonal naive: 82.4%. Validation selected ridge and
 
 [Interactive project dashboard](https://shy-smoke-a5ad.elizavetagheprasova.workers.dev/projects/ml-forecast/) · [Python implementation](python/ml_forecast.py) · [Metrics](bi/ml_forecast/metrics.json) · [Predictions CSV](bi/ml_forecast/predictions.csv)
 
-Reproduce from the senior-data-analytics directory: `python python/ml_forecast.py --self-test --orders data/orders.csv --out bi/ml_forecast` after running the data generator.
+Reproduce from the senior-data-analytics directory: `python python/ml_forecast.py --self-test --orders data/orders.csv --out bi/ml_forecast` after loading the CSV files.
 

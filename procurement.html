@@ -21,7 +21,7 @@ button{cursor:pointer;border:1px solid #355074;color:#c6d9f8;background:#14223a;
 @media(max-width:850px){.kpis{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.wrap{padding:22px 14px}.card,.panel{padding:16px}.ctrl,.checks{grid-template-columns:1fr}.barrow{grid-template-columns:80px 1fr 90px}}
 </style></head><body><div class="wrap">
 <nav class="top" aria-label="Портфолио"><a href="./">SQL-аналитика продаж</a><a href="./inventory.html">Запасы ABC/XYZ</a><a class="cur" href="./procurement.html">Закупки в Китае</a><a href="./portfolio.html">Все кейсы</a></nav>
-<header><div><div class="eyebrow">Portfolio / Excel / TCO / 1688</div><h1>Закупки в Китае: TCO и сценарии</h1><p>Прямые поставки против посредников, расчёт заказа, структура затрат и полнота данных</p></div><span class="pill">● Сравнение цен и объёмов поставки</span></header>
+<header><div><div class="eyebrow">Portfolio / Excel / TCO / 1688</div><h1>Закупки в Китае: TCO и сценарии</h1><p style="font-size:0.94rem;line-height:1.55">Для публикации я воссоздала данные, сохранив логику расчёта.</p><p>Прямые поставки против посредников, расчёт заказа, структура затрат и полнота данных</p></div><span class="pill">● Сравнение цен и объёмов поставки</span></header>
 <section class="kpis" id="kpis"></section>
 <section class="layout">
 <div class="panel"><h2>Параметры сценария</h2><p class="sub">Двигайте ползунки — расчёт обновится. Значения по умолчанию взяты из Excel-модели</p>
@@ -38,13 +38,13 @@ button{cursor:pointer;border:1px solid #355074;color:#c6d9f8;background:#14223a;
 <section class="layout">
 <div class="panel"><h2>Стоимость партии</h2><p class="sub">Прямая закупка с резервом против посредника, млн ₽</p><div class="cmp" id="cmp"></div>
 <div class="legend"><span><i class="dot" style="background:#4f8ef7"></i>Закупка</span><span><i class="dot" style="background:#f2b84b"></i>Резерв бюджета</span><span><i class="dot" style="background:#8a9bb5"></i>Посредник</span></div></div>
-<div class="panel"><h2>Известные затраты по двум импортам</h2><p class="sub">Частичные реальные данные из реестров, тыс ₽ · полный TCO не рассчитан</p>
+<div class="panel"><h2>Известные затраты по двум импортам</h2><p class="sub">Статьи затрат по реестрам, тыс. ₽ · часть расчёта полной стоимости закупки</p>
 <div class="cmp"><div class="barrow"><span>Цветы</span><div class="track"><div class="seg" style="width:63%;background:#4f8ef7" title="Товар 239,4"></div><div class="seg" style="width:17.9%;background:#4fd1a5" title="Доставка 67,9"></div></div><span class="number">307,3</span></div>
 <div class="barrow"><span>Рубашки</span><div class="track"><div class="seg" style="width:50%;background:#4f8ef7" title="Товар 189,8"></div><div class="seg" style="width:1.1%;background:#f2b84b" title="Комиссия 4,3"></div></div><span class="number">194,2</span></div></div>
 <div class="legend"><span><i class="dot" style="background:#4f8ef7"></i>Товар</span><span><i class="dot" style="background:#4fd1a5"></i>Междунар. доставка</span><span><i class="dot" style="background:#f2b84b"></i>Комиссия</span></div>
 <p class="warn" style="margin-top:14px;font-size:13px">Итого известно: 501,5 тыс ₽. Цветы: 20 927,30 CNY × 11,4413 ₽/CNY = 239 435,52 ₽.</p></div>
 </section>
-<section class="panel" style="margin-top:16px"><h2>Проверка полноты данных для полного TCO</h2><p class="sub">Чего не хватает, чтобы заявлять фактическую экономию</p><div class="checks">
+<section class="panel" style="margin-top:16px"><h2>Проверка полноты данных для полного TCO</h2><p class="sub">Что проверить при сравнении поставок</p><div class="checks">
 <div class="chk"><div><b>Стоимость товара</b><small>сверить с заказом и оплатой</small></div><span class="st good">есть</span></div>
 <div class="chk"><div><b>Доставка по Китаю и РФ</b><small>проверить привязку и дубли</small></div><span class="st bad">не включена</span></div>
 <div class="chk"><div><b>Курс CNY</b><small>11,4413 ₽/CNY — предварительный, не курс оплаты</small></div><span class="st warn">предварительный</span></div>

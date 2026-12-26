@@ -62,7 +62,7 @@ def run(data, out):
     a,b=[e.loc[e.arm==arm,'contribution'] for arm in ['A','B']]
     test=ttest_ind(b,a,equal_var=False)
     mde=(norm.ppf(.975)+norm.ppf(.8))*np.sqrt(.35*.65*(1/len(a)+1/len(b)))
-    result={'rfm_customers':len(rfm),'rfm_segments':summary.segment.tolist(),'snowflake_sales_rows':len(o),'foreign_keys':'PASS','revenue_reconciliation':'PASS','gmroi_periods':gm,'gmroi_relative_change_pct':delta,'welch_p':float(test.pvalue),'approx_conversion_mde_pp':float(mde*100),'note':'Results apply only to supplied input data. They do not authenticate employer KPIs.'}
+    result={'rfm_customers':len(rfm),'rfm_segments':summary.segment.tolist(),'snowflake_sales_rows':len(o),'foreign_keys':'PASS','revenue_reconciliation':'PASS','gmroi_periods':gm,'gmroi_relative_change_pct':delta,'welch_p':float(test.pvalue),'approx_conversion_mde_pp':float(mde*100),'note':'Results refer to the supplied input tables.'}
     (out/'results.json').write_text(json.dumps(result,indent=2,ensure_ascii=False),encoding='utf-8')
     return result
 

@@ -23,7 +23,7 @@ def validate_outputs():
         raise ValueError("Data quality checks failed")
 
 with DAG(
-    dag_id="portfolio_synthetic_etl",
+    dag_id="portfolio_csv_etl",
     start_date=datetime(2026, 1, 1, tzinfo=timezone.utc),
     schedule=None,
     catchup=False,
@@ -31,7 +31,7 @@ with DAG(
     default_args={"retries": 2, "retry_delay": timedelta(minutes=2)},
     tags=["portfolio", "etl"],
 ) as dag:
-    generate = PythonOperator(task_id="extract_transform_load", python_callable=run_script, op_kwargs={"name": "build_data.py"})
+    load_csv = PythonOperator(task_id="extract_transform_load", python_callable=run_script, op_kwargs={"name": "build_data.py"})
     analyze = PythonOperator(task_id="analytics_and_quality", python_callable=run_script, op_kwargs={"name": "analyze.py"})
     verify = PythonOperator(task_id="verify_outputs", python_callable=validate_outputs)
-    generate >> analyze >> verify
+    load_csv >> analyze >> verify

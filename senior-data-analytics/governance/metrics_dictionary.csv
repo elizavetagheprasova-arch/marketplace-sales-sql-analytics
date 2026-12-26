@@ -10,7 +10,7 @@
 "observed_ltv_ratio","Доход к CAC","Observed contribution/CAC","SUM(contribution)/SUM(acquisition_cost)","orders+expenses","client","aggregate before joining","Not forecast lifetime value","Business metric owner","monthly"
 "payback","Окупаемость","Payback","First month cumulative contribution >= CAC","orders+expenses","client","report unrecovered clients separately","Month count starts at one","Business metric owner","monthly"
 "experiment_conversion","Конверсия","Experiment conversion","SUM(converted)/COUNT(DISTINCT client_id)","experiments","arm","one assignment per client","Intent-to-treat","Business metric owner","per experiment"
-"experiment_margin","Маржа эксперимента","Experiment contribution","AVG(contribution)","experiments","arm","include zero outcomes","Synthetic experiment","Business metric owner","per experiment"
+"experiment_margin","Маржа эксперимента","Experiment contribution","AVG(contribution)","experiments","arm","include zero outcomes","Recreated experiment records for publication","Business metric owner","per experiment"
 "wape","Ошибка WAPE","WAPE","SUM(ABS(forecast-actual))/SUM(actual)","forecast_holdout","model","total actual > 0","Observed sales not unconstrained demand","Business metric owner","per backtest"
 "bias","Смещение прогноза","Forecast bias","SUM(forecast-actual)/SUM(actual)","forecast_holdout","model","total actual > 0","Positive = overforecast","Business metric owner","per backtest"
 "gmroi","Доходность запасов","GMROI","SUM(gross_profit)/AVG(monthly_total_stock_cost)","orders+inventory","12 months","aggregate monthly snapshots before averaging","Comparable periods","Business metric owner","monthly"

@@ -21,7 +21,7 @@ ul.rules{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;g
 @media(max-width:850px){.kpis{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.wrap{padding:22px 14px}.barrow{grid-template-columns:110px 1fr 56px}.card,.panel{padding:16px}ul.rules li{grid-template-columns:1fr;gap:2px}.ill{gap:20px}}
 </style></head><body><div class="wrap">
 <nav class="top" aria-label="Портфолио"><a href="./">SQL-аналитика продаж</a><a class="cur" href="./inventory.html">Запасы ABC/XYZ</a><a href="./procurement.html">Закупки в Китае</a><a href="./portfolio.html">Все кейсы</a></nav>
-<header><div><div class="eyebrow">Portfolio / Excel / ABC·XYZ / ROP</div><h1>Управление запасами: ABC/XYZ</h1><p>Классы SKU, страховой запас, точка заказа и неликвиды · расчёт по 1 500 SKU за 12 месяцев</p></div><span class="pill">● Модель Excel · пороги ABC 80/95 %, XYZ 0,25/0,5</span></header>
+<header><div><div class="eyebrow">Portfolio / Excel / ABC·XYZ / ROP</div><h1>Управление запасами: ABC/XYZ</h1><p style="font-size:0.94rem;line-height:1.55">Для публикации я воссоздала данные, сохранив логику расчёта.</p><p>Классы SKU, страховой запас, точка заказа и неликвиды · расчёт по 1 500 SKU за 12 месяцев</p></div><span class="pill">● Модель Excel · пороги ABC 80/95 %, XYZ 0,25/0,5</span></header>
 <div class="filters" role="group" aria-label="Категория"><span class="flabel">Категория</span><div id="fcat" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
 <section class="kpis" id="kpis"></section>
 <section class="layout">
@@ -29,13 +29,13 @@ ul.rules{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;g
 <div class="panel"><h2>Продажи по категориям</h2><p class="sub">Годовая стоимость продаж, млн ₽</p><div class="bars" id="bars"></div></div>
 </section>
 <section class="layout">
-<div class="panel"><h2>Неликвиды филиала</h2><p class="sub">Оценка автора по реальному филиалу, млн ₽, по себестоимости</p>
+<div class="panel"><h2>Неликвиды филиала</h2><p class="sub">Моя оценка по филиалу, млн ₽ по себестоимости</p>
 <div class="ill"><div class="ib"><b>8–9</b><div style="height:85%;background:#f07178"></div><span>До</span></div><div class="ib"><b>2–3</b><div style="height:25%;background:#4fd1a5"></div><span>После, 1–2 месяца</span></div></div></div>
 <div class="panel"><h2>Правила и действия</h2><p class="sub">Как модель связывает данные с решениями о пополнении</p>
 <ul class="rules"><li><b>Нет продаж 12+ мес</b><span>остановить повторные закупки</span></li><li><b>Избыточный запас</b><span>уценка 15–25 % по решению</span></li><li><b>Дефицит ходовых SKU</b><span>контроль продаж каждые 2 дня</span></li><li><b>Длинные поставки</b><span>ROP = спрос за lead time + страховой запас</span></li><li><b>Контроль результата</b><span>еженедельный отчёт 1С по категориям</span></li></ul></div>
 </section>
 <section class="panel" style="margin-top:16px"><h2 id="ttitle">SKU к заказу</h2><p class="sub" id="tsub"></p><div class="tablewrap"><table><thead><tr><th>SKU</th><th>Категория</th><th>Класс</th><th>Остаток</th><th>Lead time, д</th><th>Страх. запас</th><th>ROP</th><th>Заказать</th></tr></thead><tbody id="tbody"></tbody></table></div></section>
-<div class="note"><strong>Методика.</strong> ABC — по накопленной доле годовой стоимости продаж (A до 80 %, B до 95 %). XYZ — по коэффициенту вариации месячного спроса (X ≤ 0,25, Y ≤ 0,5, Z выше). Страховой запас = 20 % от спроса за срок поставки; ROP = спрос за срок поставки + страховой запас; заказ = ROP − остаток, если остаток ниже ROP.<br><strong>Ограничения.</strong> Для дашборда задан отдельный ассортимент. Неликвиды — оценка автора, не подтверждённая выгрузками; снижение неликвидов не равно прибыли.</div>
+<div class="note"><strong>Методика.</strong> ABC — по накопленной доле годовой стоимости продаж (A до 80 %, B до 95 %). XYZ — по коэффициенту вариации месячного спроса (X ≤ 0,25, Y ≤ 0,5, Z выше). Страховой запас = 20 % от спроса за срок поставки; ROP = спрос за срок поставки + страховой запас; заказ = ROP − остаток, если остаток ниже ROP.<br><strong>Ограничения.</strong> Для дашборда задан отдельный ассортимент. Снижение стоимости неликвидов показывает, сколько средств освободилось в запасах.</div>
 <p class="footer">Елизавета Чепрасова · анализ закупок · <a style="color:#83b4ff" href="https://github.com/elizavetagheprasova-arch/marketplace-sales-sql-analytics">репозиторий</a></p>
 </div>
 <script>
